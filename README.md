@@ -39,4 +39,6 @@ ExamenA1 https://arinakasatova1433-tech.github.io/Presente-Indicativo/ExamenA1.h
 
 ChekListVerbosA1 https://arinakasatova1433-tech.github.io/Presente-Indicativo/ChekListVerbosA1.html
 
+SER https://arinakasatova1433-tech.github.io/Presente-Indicativo/SER.html
+
 
