@@ -23,6 +23,8 @@ pautina https://arinakasatova1433-tech.github.io/Presente-Indicativo/Pautina.htm
 
 ArtSustAdj_AtaqueTitanos https://arinakasatova1433-tech.github.io/Presente-Indicativo/ArtSustAdj_AtaqueTitanos.html
 
+ArtSustAdj https://arinakasatova1433-tech.github.io/Presente-Indicativo/ArtSustAdj.html
+
 SER_ESTAR https://arinakasatova1433-tech.github.io/Presente-Indicativo/SER_ESTAR.html
 
 TENER https://arinakasatova1433-tech.github.io/Presente-Indicativo/TENER.html
