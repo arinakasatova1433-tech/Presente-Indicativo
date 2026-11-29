@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Испанский: Глагол SER и местоимения</title>
+    <style>
+        :root {
+            --bg-color: #fff9f0;
+            --card-bg: #ffffff;
+            --primary-yellow: #fce38a;
+            --hover-yellow: #f9d77e;
+            --primary-pink: #ffb6b9;
+            --hover-pink: #ff9ea2;
+            --text-color: #4a4a4a;
+            --success-color: #81c784;
+            --error-color: #e57373;
+            --warning-color: #ffb74d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d87093;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--primary-yellow);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-pink);
+        }
+
+        .task-desc {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 20px;
+            background: #fff0f5;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            min-width: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-pink);
+        }
+
+        .status-icon {
+            font-size: 1.2em;
+            font-weight: bold;
+            width: 25px;
+            text-align: center;
+            display: inline-block;
+        }
+        .status-correct { color: var(--success-color); }
+        .status-incorrect { color: var(--error-color); }
+        .status-warning { color: var(--warning-color); }
+
+        .btn-reveal {
+            background-color: #e0e0e0;
+            color: #555;
+            border: none;
+            padding: 5px 10px;
+            font-size: 0.85em;
+            border-radius: 4px;
+            cursor: pointer;
+            display: none; 
+        }
+        .btn-reveal:hover { background-color: #d0d0d0; }
+
+        .btn-check {
+            background-color: var(--primary-yellow);
+            color: #555;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        .btn-check:hover { background-color: var(--hover-yellow); }
+
+        .answer-block {
+            background: #fdfbf7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #f0e6d2;
+        }
+        .answer-block .question-text {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicios de Español: SER y Pronombres</h1>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div class="section">
+        <h2>1. Поставьте правильную форму глагола SER</h2>
+        <div class="task-desc">Вспомните спряжение глагола SER и вставьте нужную форму.</div>
+        
+        <div class="input-row">
+            <label>1.</label> Yo <input type="text" id="s1" data-answer="soy">
+            <span class="status-icon" id="status-s1"></span>
+            <button class="btn-reveal" onclick="reveal('s1')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>2.</label> Tú <input type="text" id="s2" data-answer="eres">
+            <span class="status-icon" id="status-s2"></span>
+            <button class="btn-reveal" onclick="reveal('s2')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>3.</label> Él <input type="text" id="s3" data-answer="es">
+            <span class="status-icon" id="status-s3"></span>
+            <button class="btn-reveal" onclick="reveal('s3')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>4.</label> Nosotros <input type="text" id="s4" data-answer="somos">
+            <span class="status-icon" id="status-s4"></span>
+            <button class="btn-reveal" onclick="reveal('s4')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>5.</label> Vosotros <input type="text" id="s5" data-answer="sois">
+            <span class="status-icon" id="status-s5"></span>
+            <button class="btn-reveal" onclick="reveal('s5')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>6.</label> La chica <input type="text" id="s6" data-answer="es">
+            <span class="status-icon" id="status-s6"></span>
+            <button class="btn-reveal" onclick="reveal('s6')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>7.</label> Ellos <input type="text" id="s7" data-answer="son">
+            <span class="status-icon" id="status-s7"></span>
+            <button class="btn-reveal" onclick="reveal('s7')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>8.</label> Yo <input type="text" id="s8" data-answer="soy">
+            <span class="status-icon" id="status-s8"></span>
+            <button class="btn-reveal" onclick="reveal('s8')">Показать ответ</button>
+        </div>
+
+        <button class="btn-check" onclick="checkTask(['s1','s2','s3','s4','s5','s6','s7','s8'])">Проверить задание 1</button>
+    </div>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <div class="section">
+        <h2>2. Вставьте верное местоимение</h2>
+        <div class="task-desc">Посмотрите на форму глагола SER и догадайтесь, какое местоимение (yo, tú, él, ella, nosotros, vosotros, ellos) пропущено.</div>
+        
+        <div class="input-row">
+            <label>1.</label> <input type="text" id="p1" data-answer="ella"> es una chica alta.
+            <span class="status-icon" id="status-p1"></span>
+            <button class="btn-reveal" onclick="reveal('p1')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>2.</label> <input type="text" id="p2" data-answer="ellos"> son amigos.
+            <span class="status-icon" id="status-p2"></span>
+            <button class="btn-reveal" onclick="reveal('p2')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>3.</label> <input type="text" id="p3" data-answer="nosotros"> somos estudiantes.
+            <span class="status-icon" id="status-p3"></span>
+            <button class="btn-reveal" onclick="reveal('p3')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>4.</label> <input type="text" id="p4" data-answer="él"> es un hombre inteligente.
+            <span class="status-icon" id="status-p4"></span>
+            <button class="btn-reveal" onclick="reveal('p4')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>5.</label> <input type="text" id="p5" data-answer="tú"> eres mi amigo.
+            <span class="status-icon" id="status-p5"></span>
+            <button class="btn-reveal" onclick="reveal('p5')">Показать ответ</button>
+        </div>
+        <div class="input-row">
+            <label>6.</label> <input type="text" id="p6" data-answer="vosotros"> sois inteligentes.
+            <span class="status-icon" id="status-p6"></span>
+            <button class="btn-reveal" onclick="reveal('p6')">Показать ответ</button>
+        </div>
+
+        <button class="btn-check" onclick="checkTask(['p1','p2','p3','p4','p5','p6'])">Проверить задание 2</button>
+    </div>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <div class="section">
+        <h2>3. Ответьте на вопросы (Sí / No)</h2>
+        <div class="task-desc">Ответьте на вопрос дважды: утвердительно (Sí) и отрицательно (No). <b>В поля ввода пишите только само предложение без слов Sí/No.</b> Вы можете использовать или опускать личные местоимения (они необязательны). <br><i>Пример: ¿El libro es rojo? (negro) -> Sí: el libro es rojo / No: el libro es negro.</i></div>
+        
+        <div class="answer-block">
+            <div class="question-text">1. ¿Ustedes son hermanos? (primos)</div>
+            <div class="input-row">
+                <label>Sí:</label> <input type="text" id="a1_si" data-answer="ustedes son hermanos|son hermanos" style="width: 350px;">
+                <span class="status-icon" id="status-a1_si"></span>
+                <button class="btn-reveal" onclick="reveal('a1_si')">Показать ответ</button>
+            </div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>No:</label> <input type="text" id="a1_no" data-answer="ustedes son primos|son primos" style="width: 350px;">
+                <span class="status-icon" id="status-a1_no"></span>
+                <button class="btn-reveal" onclick="reveal('a1_no')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">2. ¿Tú eres un chico alto? (bajo)</div>
+            <div class="input-row">
+                <label>Sí:</label> <input type="text" id="a2_si" data-answer="tú eres un chico alto|eres un chico alto" style="width: 350px;">
+                <span class="status-icon" id="status-a2_si"></span>
+                <button class="btn-reveal" onclick="reveal('a2_si')">Показать ответ</button>
+            </div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>No:</label> <input type="text" id="a2_no" data-answer="tú eres un chico bajo|eres un chico bajo" style="width: 350px;">
+                <span class="status-icon" id="status-a2_no"></span>
+                <button class="btn-reveal" onclick="reveal('a2_no')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">3. ¿Nosotros somos inteligentes? (tontos)</div>
+            <div class="input-row">
+                <label>Sí:</label> <input type="text" id="a3_si" data-answer="nosotros somos inteligentes|somos inteligentes" style="width: 350px;">
+                <span class="status-icon" id="status-a3_si"></span>
+                <button class="btn-reveal" onclick="reveal('a3_si')">Показать ответ</button>
+            </div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>No:</label> <input type="text" id="a3_no" data-answer="nosotros somos tontos|somos tontos" style="width: 350px;">
+                <span class="status-icon" id="status-a3_no"></span>
+                <button class="btn-reveal" onclick="reveal('a3_no')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">4. ¿Yo soy una mujer joven? (vieja)</div>
+            <div class="input-row">
+                <label>Sí:</label> <input type="text" id="a4_si" data-answer="yo soy una mujer joven|soy una mujer joven" style="width: 350px;">
+                <span class="status-icon" id="status-a4_si"></span>
+                <button class="btn-reveal" onclick="reveal('a4_si')">Показать ответ</button>
+            </div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>No:</label> <input type="text" id="a4_no" data-answer="yo soy una mujer vieja|soy una mujer vieja" style="width: 350px;">
+                <span class="status-icon" id="status-a4_no"></span>
+                <button class="btn-reveal" onclick="reveal('a4_no')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">5. ¿Vosotros sois estudiantes? (profesores)</div>
+            <div class="input-row">
+                <label>Sí:</label> <input type="text" id="a5_si" data-answer="vosotros sois estudiantes|sois estudiantes" style="width: 350px;">
+                <span class="status-icon" id="status-a5_si"></span>
+                <button class="btn-reveal" onclick="reveal('a5_si')">Показать ответ</button>
+            </div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>No:</label> <input type="text" id="a5_no" data-answer="vosotros sois profesores|sois profesores" style="width: 350px;">
+                <span class="status-icon" id="status-a5_no"></span>
+                <button class="btn-reveal" onclick="reveal('a5_no')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">6. ¿Ellas son feas? (guapas)</div>
+            <div class="input-row">
+                <label>Sí:</label> <input type="text" id="a6_si" data-answer="ellas son feas|son feas" style="width: 350px;">
+                <span class="status-icon" id="status-a6_si"></span>
+                <button class="btn-reveal" onclick="reveal('a6_si')">Показать ответ</button>
+            </div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>No:</label> <input type="text" id="a6_no" data-answer="ellas son guapas|son guapas" style="width: 350px;">
+                <span class="status-icon" id="status-a6_no"></span>
+                <button class="btn-reveal" onclick="reveal('a6_no')">Показать ответ</button>
+            </div>
+        </div>
+
+        <button class="btn-check" onclick="checkTask(['a1_si','a1_no','a2_si','a2_no','a3_si','a3_no','a4_si','a4_no','a5_si','a5_no','a6_si','a6_no'])">Проверить задание 3</button>
+    </div>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <div class="section">
+        <h2>4. Составьте вопрос к ответу</h2>
+        <div class="task-desc">Прочитайте ответ и напишите вопрос, который к нему подходит. Используйте конструкцию: <b>Ser + сущ. + прилаг.</b> (Не забывайте про вопросительные знаки и спряжение SER). Местоимения можно опускать. <br><i>Пример: Ответ: Sí, el libro es bueno. -> ¿El libro es bueno?</i></div>
+        
+        <div class="answer-block">
+            <div class="question-text">1. Ответ: No, nosotros no somos altos.</div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>Вопрос:</label> <input type="text" id="q1" data-answer="¿nosotros somos altos?|nosotros somos altos|¿somos altos?|somos altos" style="width: 350px;">
+                <span class="status-icon" id="status-q1"></span>
+                <button class="btn-reveal" onclick="reveal('q1')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">2. Ответ: Sí, tú eres un buen estudiante.</div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>Вопрос:</label> <input type="text" id="q2" data-answer="¿tú eres un buen estudiante?|tú eres un buen estudiante|¿eres un buen estudiante?|eres un buen estudiante" style="width: 350px;">
+                <span class="status-icon" id="status-q2"></span>
+                <button class="btn-reveal" onclick="reveal('q2')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">3. Ответ: No, él no es mi hermano.</div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>Вопрос:</label> <input type="text" id="q3" data-answer="¿él es tu hermano?|él es tu hermano|¿es tu hermano?|es tu hermano" style="width: 350px;">
+                <span class="status-icon" id="status-q3"></span>
+                <button class="btn-reveal" onclick="reveal('q3')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">4. Ответ: Sí, vosotros sois muy simpáticos.</div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>Вопрос:</label> <input type="text" id="q4" data-answer="¿vosotros sois muy simpáticos?|vosotros sois muy simpáticos|¿sois muy simpáticos?|sois muy simpáticos" style="width: 350px;">
+                <span class="status-icon" id="status-q4"></span>
+                <button class="btn-reveal" onclick="reveal('q4')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">5. Ответ: No, yo no soy tu amiga.</div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>Вопрос:</label> <input type="text" id="q5" data-answer="¿yo soy tu amiga?|yo soy tu amiga|¿soy tu amiga?|soy tu amiga" style="width: 350px;">
+                <span class="status-icon" id="status-q5"></span>
+                <button class="btn-reveal" onclick="reveal('q5')">Показать ответ</button>
+            </div>
+        </div>
+
+        <div class="answer-block">
+            <div class="question-text">6. Ответ: Sí, ellas son mujeres fuertes.</div>
+            <div class="input-row" style="margin-bottom: 0;">
+                <label>Вопрос:</label> <input type="text" id="q6" data-answer="¿ellas son mujeres fuertes?|ellas son mujeres fuertes|¿son mujeres fuertes?|son mujeres fuertes" style="width: 350px;">
+                <span class="status-icon" id="status-q6"></span>
+                <button class="btn-reveal" onclick="reveal('q6')">Показать ответ</button>
+            </div>
+        </div>
+
+        <button class="btn-check" onclick="checkTask(['q1','q2','q3','q4','q5','q6'])">Проверить задание 4</button>
+    </div>
+
+    <script>
+        // Функция нормализации: убирает регистр, лишние знаки препинания и пробелы
+        function normalize(str) {
+            if (!str) return "";
+            return str.toLowerCase()
+                      .replace(/[¿?¡!.,;:]/g, '') 
+                      .replace(/\s+/g, ' ')       
+                      .trim();
+        }
+
+        // Проверка заданий
+        function checkTask(inputIds) {
+            inputIds.forEach(id => {
+                const input = document.getElementById(id);
+                const statusIcon = document.getElementById('status-' + id);
+                const btnReveal = input.closest('.input-row').querySelector('.btn-reveal');
+                
+                const userAnswer = normalize(input.value);
+                const correctAnswers = input.dataset.answer.split('|').map(ans => normalize(ans));
+
+                // Сброс
+                input.classList.remove('correct', 'incorrect');
+                statusIcon.className = 'status-icon';
+                statusIcon.textContent = '';
+                if(btnReveal) btnReveal.style.display = 'none';
+
+                if (userAnswer === '') {
+                    statusIcon.textContent = '!';
+                    statusIcon.classList.add('status-warning');
+                    if(btnReveal) btnReveal.style.display = 'inline-block';
+                } else if (correctAnswers.includes(userAnswer)) {
+                    input.classList.add('correct');
+                    statusIcon.textContent = '✔';
+                    statusIcon.classList.add('status-correct');
+                } else {
+                    input.classList.add('incorrect');
+                    statusIcon.textContent = '✖';
+                    statusIcon.classList.add('status-incorrect');
+                    if(btnReveal) btnReveal.style.display = 'inline-block';
+                }
+            });
+        }
+
+        // Показать правильный ответ
+        function reveal(id) {
+            const input = document.getElementById(id);
+            const statusIcon = document.getElementById('status-' + id);
+            const correctAnswer = input.dataset.answer.split('|')[0];
+            
+            input.value = correctAnswer;
+            input.classList.remove('incorrect');
+            input.classList.add('correct');
+            
+            statusIcon.textContent = '✔';
+            statusIcon.className = 'status-icon status-correct';
+            
+            const btnReveal = input.closest('.input-row').querySelector('.btn-reveal');
+            if(btnReveal) btnReveal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
