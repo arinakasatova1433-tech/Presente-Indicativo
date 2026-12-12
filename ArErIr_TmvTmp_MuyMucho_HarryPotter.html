@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 8: Magia de Verbos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Caveat:wght@600&family=MedievalSharp&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --parchment: #f4e8c1;
+            --parchment-dark: #e3d5a8;
+            --ink: #2c1e16;
+            --gold: #c5a059;
+            --gryffindor: #740001;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #111 100%);
+            font-family: 'Cinzel', serif;
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .parchment {
+            background-color: var(--parchment);
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.1) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)"/></svg>');
+            border-radius: 8px;
+            border: 2px solid #b89c6b;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8), inset 0 0 40px rgba(139, 109, 66, 0.3);
+            padding: 30px;
+            position: relative;
+        }
+
+        .parchment::before, .parchment::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+        .parchment::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .parchment::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .task-title {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.8em;
+            color: var(--gryffindor);
+            border-bottom: 2px dashed #b89c6b;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .sentence {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .infinitive {
+            color: #555;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Поля ввода */
+        .blank-input {
+            font-family: 'Caveat', cursive;
+            font-size: 1em;
+            width: 120px;
+            background: rgba(255,255,255,0.5);
+            border: none;
+            border-bottom: 2px solid #2c1e16;
+            text-align: center;
+            color: #1a3c8a;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .blank-input:focus { border-bottom: 2px solid var(--gold); }
+        
+        /* Выпадающие списки */
+        select.word-select {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7em;
+            padding: 2px 8px;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid #999;
+            border-radius: 4px;
+            color: var(--ink);
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        /* Цвета для автопроверки */
+        .blank-input.correct, select.word-select.correct { border-color: #1a472a; background: #a8e6cf; color: #1a472a; font-weight: bold; }
+        .blank-input.wrong, select.word-select.wrong { border-color: #740001; background: #ffaaa5; color: #740001; text-decoration: line-through; }
+        select.word-select.wrong { text-decoration: none; }
+
+        /* Банк слов */
+        .word-bank {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(0,0,0,0.05);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #b89c6b;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1em;
+            margin-bottom: 25px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .text-block {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5em;
+            line-height: 2.5;
+            text-align: justify;
+        }
+        .text-block .blank-input {
+            width: 100px;
+            margin: 0 5px;
+        }
+
+        .hint {
+            font-size: 0.8em;
+            color: #666;
+            font-family: 'Cinzel', serif;
+        }
+
+        @media (max-width: 600px) {
+            .parchment { padding: 15px; }
+            .sentence, .text-block { font-size: 1.3em; }
+            .blank-input { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div class="parchment">
+        <h2 class="task-title">Tarea 1 (Verbos -AR)</h2>
+        
+        <div class="sentence">1. Nosotros <input type="text" class="blank-input" data-ans="charlamos" placeholder="..."> <span class="infinitive">(charlar)</span> también.</div>
+        <div class="sentence">2. Tú <input type="text" class="blank-input" data-ans="estudias" placeholder="..."> <span class="infinitive">(estudiar)</span> mucho.</div>
+        <div class="sentence">3. Ellos <input type="text" class="blank-input" data-ans="fuman" placeholder="..."> <span class="infinitive">(fumar)</span> tampoco.</div>
+        <div class="sentence">4. Yo <input type="text" class="blank-input" data-ans="hablo" placeholder="..."> <span class="infinitive">(hablar)</span> con Hermione.</div>
+        <div class="sentence">5. Vosotros <input type="text" class="blank-input" data-ans="tomáis" placeholder="..."> <span class="infinitive">(tomar)</span> café.</div>
+        <div class="sentence">6. Él <input type="text" class="blank-input" data-ans="compra" placeholder="..."> <span class="infinitive">(comprar)</span> poco.</div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <div class="parchment">
+        <h2 class="task-title">Tarea 2 (Verbos -ER)</h2>
+        
+        <div class="sentence">1. Ellos <input type="text" class="blank-input" data-ans="corren" placeholder="..."> <span class="infinitive">(correr)</span> poco.</div>
+        <div class="sentence">2. Yo <input type="text" class="blank-input" data-ans="como" placeholder="..."> <span class="infinitive">(comer)</span> poco.</div>
+        <div class="sentence">3. Vosotros <input type="text" class="blank-input" data-ans="vendéis" placeholder="..."> <span class="infinitive">(vender)</span> mucho.</div>
+        <div class="sentence">4. Él <input type="text" class="blank-input" data-ans="bebe" placeholder="..."> <span class="infinitive">(beber)</span> también.</div>
+        <div class="sentence">5. Nosotros <input type="text" class="blank-input" data-ans="cogemos" placeholder="..."> <span class="infinitive">(coger)</span> el libro.</div>
+        <div class="sentence">6. Tú <input type="text" class="blank-input" data-ans="lees" placeholder="..."> <span class="infinitive">(leer)</span> libros.</div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <div class="parchment">
+        <h2 class="task-title">Tarea 3 (Verbos -IR)</h2>
+        
+        <div class="sentence">1. Vosotros <input type="text" class="blank-input" data-ans="sufrís" placeholder="..."> <span class="infinitive">(sufrir)</span> mucho.</div>
+        <div class="sentence">2. Nosotros <input type="text" class="blank-input" data-ans="recibimos" placeholder="..."> <span class="infinitive">(recibir)</span> cartas.</div>
+        <div class="sentence">3. Yo <input type="text" class="blank-input" data-ans="escribo" placeholder="..."> <span class="infinitive">(escribir)</span> textos.</div>
+        <div class="sentence">4. Ellos <input type="text" class="blank-input" data-ans="cubren" placeholder="..."> <span class="infinitive">(cubrir)</span> la mesa.</div>
+        <div class="sentence">5. Tú <input type="text" class="blank-input" data-ans="vives" placeholder="..."> <span class="infinitive">(vivir)</span> en Hogwarts.</div>
+        <div class="sentence">6. Él <input type="text" class="blank-input" data-ans="abre" placeholder="..."> <span class="infinitive">(abrir)</span> el libro.</div>
+    </div>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <div class="parchment">
+        <h2 class="task-title">Tarea 4 (También / Tampoco)</h2>
+        
+        <div class="sentence">1. Yo estudio mucho. Tú estudias <select class="word-select" data-ans="también"><option value="">---</option><option value="también">también</option><option value="tampoco">tampoco</option></select>.</div>
+        <div class="sentence">2. Hermione lee libros. Harry lee <select class="word-select" data-ans="también"><option value="">---</option><option value="también">también</option><option value="tampoco">tampoco</option></select>.</div>
+        <div class="sentence">3. Yo no como dulces. Draco no come <select class="word-select" data-ans="tampoco"><option value="">---</option><option value="también">también</option><option value="tampoco">tampoco</option></select>.</div>
+        <div class="sentence">4. Ellos no escriben cartas. Nosotros no escribimos <select class="word-select" data-ans="tampoco"><option value="">---</option><option value="también">también</option><option value="tampoco">tampoco</option></select>.</div>
+        <div class="sentence">5. Nosotros vivimos en Hogwarts. Vosotros vivís <select class="word-select" data-ans="también"><option value="">---</option><option value="también">también</option><option value="tampoco">tampoco</option></select> aquí.</div>
+        <div class="sentence">6. Ellos no fuman. Nosotros no fumamos <select class="word-select" data-ans="tampoco"><option value="">---</option><option value="también">también</option><option value="tampoco">tampoco</option></select>.</div>
+    </div>
+
+    <!-- ЗАДАНИЕ 5 -->
+    <div class="parchment">
+        <h2 class="task-title">Tarea 5 (Muy / Mucho / Poco)</h2>
+        
+        <div class="sentence">1. Harry es <select class="word-select" data-ans="muy"><option value="">---</option><option value="muy">muy</option><option value="mucho">mucho</option><option value="poco">poco</option></select> tonto.</div>
+        <div class="sentence">2. Hermione estudia <select class="word-select" data-ans="mucho"><option value="">---</option><option value="muy">muy</option><option value="mucho">mucho</option><option value="poco">poco</option></select> <span class="hint">(↑)</span>.</div>
+        <div class="sentence">3. Ron come <select class="word-select" data-ans="poco"><option value="">---</option><option value="muy">muy</option><option value="mucho">mucho</option><option value="poco">poco</option></select> <span class="hint">(↓)</span>.</div>
+        <div class="sentence">4. Hoy hay <select class="word-select" data-ans="muchas"><option value="">---</option><option value="muy">muy</option><option value="mucho">mucho</option><option value="mucha">mucha</option><option value="muchos">muchos</option><option value="muchas">muchas</option><option value="poco">poco</option></select> clases.</div>
+        <div class="sentence">5. La escuela de magos es <select class="word-select" data-ans="muy"><option value="">---</option><option value="muy">muy</option><option value="mucho">mucho</option><option value="poco">poco</option></select> grande.</div>
+        <div class="sentence">6. Nosotros trabajamos <select class="word-select" data-ans="mucho"><option value="">---</option><option value="muy">muy</option><option value="mucho">mucho</option><option value="mucha">mucha</option><option value="muchos">muchos</option><option value="muchas">muchas</option></select>.</div>
+    </div>
+
+    <!-- ЗАДАНИЕ 6 -->
+    <div class="parchment">
+        <h2 class="task-title">Tarea 6</h2>
+        
+        <div class="word-bank">
+            <span>vivir (x2)</span>
+            <span>tener</span>
+            <span>estudiar</span>
+            <span>leer</span>
+            <span>escribir</span>
+            <span>comer (x2)</span>
+            <span>mucho</span>
+            <span>mucha</span>
+            <span>también</span>
+            <span>tampoco</span>
+            <span>muy</span>
+        </div>
+
+        <div class="text-block">
+            ¡Hola! Me llamo Harry. Yo <input type="text" class="blank-input" data-ans="vivo" placeholder="..."> en Hogwarts con mis amigos. Hermione <input type="text" class="blank-input" data-ans="estudia" placeholder="..."> <input type="text" class="blank-input" data-ans="mucho" placeholder="...">, ella es <input type="text" class="blank-input" data-ans="muy" placeholder="..."> inteligente. Ron y yo <input type="text" class="blank-input" data-ans="leemos" placeholder="..."> libros <input type="text" class="blank-input" data-ans="también" placeholder="...">. A veces nosotros <input type="text" class="blank-input" data-ans="escribimos" placeholder="..."> textos. Ron <input type="text" class="blank-input" data-ans="come" placeholder="..."> <input type="text" class="blank-input" data-ans="mucha" placeholder="..."> comida, pero yo no <input type="text" class="blank-input" data-ans="como" placeholder="..."> dulces y Ron <input type="text" class="blank-input" data-ans="tampoco" placeholder="...">. ¡Nosotros <input type="text" class="blank-input" data-ans="vivimos" placeholder="..."> muy bien!
+        </div>
+        <!-- Примечание: в банке слов "escribir" есть, в тексте используется escribimos. Из-за того что в банке инфинитив, ученик сам меняет форму. -->
+    </div>
+
+</div>
+
+<script>
+    // Автопроверка для текстовых полей
+    document.querySelectorAll('.blank-input').forEach(input => {
+        input.addEventListener('input', function() {
+            this.classList.remove('correct', 'wrong');
+            let val = this.value.trim().toLowerCase();
+            let ans = this.dataset.ans.toLowerCase();
+            
+            if (val === ans) {
+                this.classList.add('correct');
+            } else if (val.length >= ans.length) {
+                this.classList.add('wrong');
+            }
+        });
+
+        input.addEventListener('blur', function() {
+            if(this.value.trim() !== "" && this.value.trim().toLowerCase() !== this.dataset.ans.toLowerCase()) {
+                this.classList.add('wrong');
+            }
+        });
+    });
+
+    // Автопроверка для выпадающих списков
+    document.querySelectorAll('.word-select').forEach(select => {
+        select.addEventListener('change', function() {
+            this.classList.remove('correct', 'wrong');
+            if (this.value === this.dataset.ans) {
+                this.classList.add('correct');
+            } else if (this.value !== "") {
+                this.classList.add('wrong');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
