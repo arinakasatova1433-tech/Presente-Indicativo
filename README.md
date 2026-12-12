@@ -5,6 +5,8 @@ Reg Irreg Semireg https://arinakasatova1433-tech.github.io/Presente-Indicativo/R
 
 Verbos Regulares https://arinakasatova1433-tech.github.io/Presente-Indicativo/Verbos_Regulares.html
 
+ArErIr_TmvTmp_MuyMucho_HarryPotter https://arinakasatova1433-tech.github.io/Presente-Indicativo/ArErIr_TmvTmp_MuyMucho_HarryPotter.html
+
 Trenajer  https://arinakasatova1433-tech.github.io/Presente-Indicativo/TrenajerVerbosRegIrreg_Vocabulario.html
 
 TrenajerBase https://arinakasatova1433-tech.github.io/Presente-Indicativo/TrenajerBase.html
