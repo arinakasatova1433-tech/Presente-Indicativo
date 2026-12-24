@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Randomizador Presente</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1f5e3a 0%, #0d2b1a 70%);
+    font-family: 'Arial Black', Impact, sans-serif;
+    color: #fff8e7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px 60px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* снег */
+  .snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 0;
+    font-size: 14px;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  h1 {
+    color: #ffd700;
+    text-align: center;
+    font-size: clamp(20px, 4vw, 30px);
+    margin: 0 0 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 0 #8b0000, 0 4px 12px rgba(0,0,0,0.6);
+    z-index: 1;
+  }
+
+  /* карточка-шар */
+  .ball-wrap {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 28px;
+  }
+
+  .ball {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff5a5a, #c1121f 55%, #7a0a12 100%);
+    border: 6px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.35), 0 14px 25px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .ball:hover { transform: scale(1.03); }
+
+  .ball::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 18%;
+    width: 34%;
+    height: 22%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    pointer-events: none;
+  }
+
+  .ball::after {
+    content: "";
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 16%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.3), rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* колпачок и петелька */
+  .ball-wrap::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 20px;
+    background: linear-gradient(#ffd700, #b8860b);
+    border-radius: 4px 4px 2px 2px;
+    z-index: 2;
+  }
+
+  .ball-wrap::after {
+    content: "";
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 22px;
+    border: 4px solid #ffd700;
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+    z-index: 1;
+  }
+
+  .verb {
+    position: relative;
+    z-index: 3;
+    font-size: 30px;
+    color: #fff8e7;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    line-height: 1.1;
+    word-break: break-word;
+  }
+
+  .verb small {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+    color: #ffe9a8;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    text-transform: lowercase;
+  }
+
+  /* управление */
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 1;
+    margin-bottom: 20px;
+  }
+
+  button {
+    font-family: 'Arial Black', Impact, sans-serif;
+    text-transform: uppercase;
+    font-size: 14px;
+    padding: 13px 24px;
+    border-radius: 30px;
+    border: 3px solid #ffd700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.5px;
+  }
+
+  button:hover { transform: translateY(-2px); }
+
+  .btn-spin {
+    background: linear-gradient(#c1121f, #7a0a12);
+    color: #ffd700;
+    box-shadow: 0 6px 0 #4a060c;
+  }
+  .btn-spin:active { transform: translateY(3px); box-shadow: 0 3px 0 #4a060c; }
+
+  .btn-show {
+    background: linear-gradient(#1b7a3d, #0c3d1e);
+    color: #fff8e7;
+    box-shadow: 0 6px 0 #062a12;
+  }
+  .btn-show:active { transform: translateY(3px); box-shadow: 0 3px 0 #062a12; }
+
+  /* поле ответа */
+  .answer-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 1;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  input[type="text"] {
+    padding: 13px 18px;
+    border-radius: 30px;
+    border: 3px solid #ffd700;
+    font-size: 18px;
+    width: 230px;
+    font-family: Arial, sans-serif;
+    background: #fffaf0;
+    color: #2a0a0a;
+    outline: none;
+    text-align: center;
+  }
+  input[type="text"]:focus { box-shadow: 0 0 0 4px rgba(255,215,0,0.35); }
+
+  .btn-check {
+    background: linear-gradient(#e0a800, #8a6300);
+    color: #2a0a0a;
+    box-shadow: 0 6px 0 #5a4000;
+  }
+  .btn-check:active { transform: translateY(3px); box-shadow: 0 3px 0 #5a4000; }
+
+  .feedback {
+    z-index: 1;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 30px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .feedback.ok { color: #4fd67a; }
+  .feedback.no { color: #ff6b6b; }
+
+  .score {
+    z-index: 1;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #cfe8d5;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .ball { width: 210px; height: 210px; }
+    .verb { font-size: 24px; }
+    input[type="text"] { width: 180px; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Randomizador Presente</h1>
+
+  <div class="ball-wrap">
+    <div class="ball">
+      <div class="verb" id="verbDisplay">
+        ¡Hola!<small>нажми «Крутить»</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-spin" onclick="spin()">🎲 Крутить</button>
+    <button class="btn-show" onclick="showAnswer()">👁 Показать ответ</button>
+  </div>
+
+  <div class="answer-box">
+    <input type="text" id="answerInput" placeholder="форма presente..." autocomplete="off">
+    <button class="btn-check" onclick="check()">✓ Проверить</button>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+  <div class="score" id="score">Правильно: 0 из 0</div>
+
+<script>
+  const persons = ['yo', 'tú', 'él/ella', 'nosotros', 'vosotros', 'ellos'];
+
+  const regularVerbs = [
+    { inf: 'hablar', ru: 'говорить', forms: ['hablo','hablas','habla','hablamos','habláis','hablan'] },
+    { inf: 'estudiar', ru: 'учиться', forms: ['estudio','estudias','estudia','estudiamos','estudiáis','estudian'] },
+    { inf: 'fumar', ru: 'курить', forms: ['fumo','fumas','fuma','fumamos','fumáis','fuman'] },
+    { inf: 'tomar', ru: 'брать', forms: ['tomo','tomas','toma','tomamos','tomáis','toman'] },
+    { inf: 'charlar', ru: 'болтать', forms: ['charlo','charlas','charla','charlamos','charláis','charlan'] },
+    { inf: 'cantar', ru: 'петь', forms: ['canto','cantas','canta','cantamos','cantáis','cantan'] },
+    { inf: 'comprar', ru: 'покупать', forms: ['compro','compras','compra','compramos','compráis','compran'] },
+    { inf: 'comer', ru: 'кушать', forms: ['como','comes','come','comemos','coméis','comen'] },
+    { inf: 'beber', ru: 'пить', forms: ['bebo','bebes','bebe','bebemos','bebéis','beben'] },
+    { inf: 'coger', ru: 'брать', forms: ['cojo','coges','coge','cogemos','cogéis','cogen'] },
+    { inf: 'vender', ru: 'продавать', forms: ['vendo','vendes','vende','vendemos','vendéis','venden'] },
+    { inf: 'leer', ru: 'читать', forms: ['leo','lees','lee','leemos','leéis','leen'] },
+    { inf: 'correr', ru: 'бегать', forms: ['corro','corres','corre','corremos','corréis','corren'] },
+    { inf: 'escribir', ru: 'писать', forms: ['escribo','escribes','escribe','escribimos','escribís','escriben'] },
+    { inf: 'abrir', ru: 'открыть', forms: ['abro','abres','abre','abrimos','abrís','abren'] },
+    { inf: 'recibir', ru: 'получать', forms: ['recibo','recibes','recibe','recibimos','recibís','reciben'] },
+    { inf: 'sufrir', ru: 'страдать', forms: ['sufro','sufres','sufre','sufrimos','sufrís','sufren'] },
+    { inf: 'cubrir', ru: 'накрывать', forms: ['cubro','cubres','cubre','cubrimos','cubrís','cubren'] },
+    { inf: 'vivir', ru: 'жить', forms: ['vivo','vives','vive','vivimos','vivís','viven'] },
+    { inf: 'tocar', ru: 'играть (на инстр.)', forms: ['toco','tocas','toca','tocamos','tocáis','tocan'] },
+    { inf: 'bailar', ru: 'танцевать', forms: ['bailo','bailas','baila','bailamos','bailáis','bailan'] },
+    { inf: 'aprender', ru: 'заучивать', forms: ['aprendo','aprendes','aprende','aprendemos','aprendéis','aprenden'] },
+    { inf: 'trabajar', ru: 'работать', forms: ['trabajo','trabajas','trabaja','trabajamos','trabajáis','trabajan'] },
+    { inf: 'escuchar', ru: 'слушать', forms: ['escucho','escuchas','escucha','escuchamos','escucháis','escuchan'] },
+    { inf: 'mirar', ru: 'смотреть', forms: ['miro','miras','mira','miramos','miráis','miran'] },
+    { inf: 'preguntar', ru: 'спрашивать', forms: ['pregunto','preguntas','pregunta','preguntamos','preguntáis','preguntan'] },
+    { inf: 'contestar', ru: 'отвечать', forms: ['contesto','contestas','contesta','contestamos','contestáis','contestan'] },
+    { inf: 'desear', ru: 'желать', forms: ['deseo','deseas','desea','deseamos','deseáis','desean'] },
+    { inf: 'necesitar', ru: 'нуждаться', forms: ['necesito','necesitas','necesita','necesitamos','necesitáis','necesitan'] },
+    { inf: 'llegar', ru: 'прибывать', forms: ['llego','llegas','llega','llegamos','llegáis','llegan'] },
+    { inf: 'llevar', ru: 'носить', forms: ['llevo','llevas','lleva','llevamos','lleváis','llevan'] },
+    { inf: 'dejar', ru: 'оставлять', forms: ['dejo','dejas','deja','dejamos','dejáis','dejan'] },
+    { inf: 'pasar', ru: 'проходить', forms: ['paso','pasas','pasa','pasamos','pasáis','pasan'] },
+    { inf: 'usar', ru: 'использовать', forms: ['uso','usas','usa','usamos','usáis','usan'] },
+    { inf: 'subir', ru: 'подниматься', forms: ['subo','subes','sube','subimos','subís','suben'] },
+    { inf: 'bajar', ru: 'спускаться', forms: ['bajo','bajas','baja','bajamos','bajáis','bajan'] },
+    { inf: 'partir', ru: 'уезжать', forms: ['parto','partes','parte','partimos','partís','parten'] },
+    { inf: 'decidir', ru: 'решать', forms: ['decido','decides','decide','decidimos','decidís','deciden'] },
+    { inf: 'permitir', ru: 'позволять', forms: ['permito','permites','permite','permitimos','permitís','permiten'] }
+  ];
+
+  const uniqueRegular = [];
+  const seen = new Set();
+  for (const v of regularVerbs) {
+    if (!seen.has(v.inf)) {
+      seen.add(v.inf);
+      uniqueRegular.push(v);
+    }
+  }
+
+  const specialVerbs = [
+    { inf: 'ser', ru: 'быть', forms: ['soy','eres','es','somos','sois','son'] },
+    { inf: 'estar', ru: 'находиться', forms: ['estoy','estás','está','estamos','estáis','están'] },
+    { inf: 'haber', ru: 'иметься (hay)', forms: ['he','has','ha','hemos','habéis','han'] },
+    { inf: 'tener', ru: 'иметь', forms: ['tengo','tienes','tiene','tenemos','tenéis','tienen'] }
+  ];
+
+  const tasks = [];
+
+  for (const v of uniqueRegular) {
+    for (let i = 0; i < 6; i++) {
+      tasks.push({
+        inf: v.inf,
+        ru: v.ru,
+        person: persons[i],
+        correct: v.forms[i],
+        type: 'regular'
+      });
+    }
+  }
+
+  for (const v of specialVerbs) {
+    for (let i = 0; i < 6; i++) {
+      tasks.push({
+        inf: v.inf,
+        ru: v.ru,
+        person: persons[i],
+        correct: v.forms[i],
+        type: 'special'
+      });
+    }
+  }
+
+  for (let i = 0; i < 3; i++) {
+    tasks.push({
+      inf: 'haber (hay)',
+      ru: 'иметься / есть',
+      person: persons[i],
+      correct: 'hay',
+      type: 'special'
+    });
+  }
+
+  let current = null;
+  let correctCount = 0;
+  let totalCount = 0;
+  let lastIndex = -1;
+
+  const verbDisplay = document.getElementById('verbDisplay');
+  const feedback = document.getElementById('feedback');
+  const score = document.getElementById('score');
+  const answerInput = document.getElementById('answerInput');
+
+  function spin() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * tasks.length);
+    } while (idx === lastIndex && tasks.length > 1);
+    lastIndex = idx;
+
+    current = tasks[idx];
+
+    verbDisplay.innerHTML = `${current.inf}<small>${current.ru} · ${current.person} → Presente?</small>`;
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+    answerInput.value = '';
+    answerInput.focus();
+  }
+
+  function normalize(str) {
+    return str.trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function check() {
+    if (!current) {
+      feedback.textContent = 'Сначала нажми «Крутить»!';
+      feedback.className = 'feedback no';
+      return;
+    }
+
+    const user = normalize(answerInput.value);
+    const correct = normalize(current.correct);
+
+    totalCount++;
+
+    if (user === correct) {
+      feedback.textContent = '¡Muy bien! ✓';
+      feedback.className = 'feedback ok';
+      correctCount++;
+    } else {
+      feedback.textContent = 'Ещё раз! Правильно: ' + correct;
+      feedback.className = 'feedback no';
+    }
+
+    score.textContent = `Правильно: ${correctCount} из ${totalCount}`;
+  }
+
+  function showAnswer() {
+    if (!current) {
+      feedback.textContent = 'Сначала нажми «Крутить»!';
+      feedback.className = 'feedback no';
+      return;
+    }
+    feedback.textContent = 'Ответ: ' + current.correct;
+    feedback.className = 'feedback ok';
+  }
+
+  answerInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') check();
+  });
+
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'snow';
+    s.textContent = ['❄', '❅', '❆', '•'][Math.floor(Math.random() * 4)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (6 + Math.random() * 8) + 's';
+    s.style.animationDelay = (-Math.random() * 10) + 's';
+    s.style.fontSize = (8 + Math.random() * 14) + 'px';
+    s.style.opacity = 0.4 + Math.random() * 0.5;
+    document.body.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
