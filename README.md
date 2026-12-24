@@ -47,5 +47,8 @@ SER https://arinakasatova1433-tech.github.io/Presente-Indicativo/SER.html
 
 pronombres_ejercicios (2)   https://arinakasatova1433-tech.github.io/Presente-Indicativo/pronombres_ejercicios (2).html
 
+RandomVerbosRegNavidad https://arinakasatova1433-tech.github.io/Presente-Indicativo/RandomVerbosRegNavidad.html
+
+
 
 
